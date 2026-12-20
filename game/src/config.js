@@ -1,61 +1,63 @@
-// Every tuning number and colour in one place. The playfield is a fixed 1280x720 logical area;
-// the renderer scales it to the window, so no rule below depends on the screen size.
+// ZEPHYR SORTIE '26 — tuning constants. One clear job: every number the flight
+// model, terrain, camera and HUD read lives here so a tweak never hunts the code.
 
-export const FIELD = { width: 1280, height: 720, groundY: 664 };
-
-/** The simulation's fixed step, in seconds: 60 updates a second whatever the display's rate. */
-export const STEP = 1 / 60;
-
-export const PLAYER = {
-  width: 72,
-  height: 24,
-  speed: 560,
-  invulnerable: 1.5,
+export const VIEW = {
+  width: 1280,
+  height: 720,
+  fov: 620,            // pixels per world unit at 1 unit distance
+  far: 5200,           // draw distance in world units
+  fogStart: 2600,      // distance where terrain fades into the sky band
 };
 
-export const LIVES = 3;
-
-export const BLOCK = {
-  minWidth: 40,
-  maxWidth: 110,
-  height: 36,
-  speed: 240,
-  speedPerLevel: 30,
-  speedJitter: 90,
-  interval: 0.55,
-  intervalScale: 0.88,
-  minInterval: 0.14,
-  dodgePoints: 1,
+// Chase camera: parked behind and above the aircraft, easing toward it.
+export const CAMERA = {
+  back: 26,
+  up: 9,
+  lag: 0.085,          // fraction of the gap the camera closes each frame
+  lookahead: 140,      // how far ahead of the nose the camera aims
 };
 
-export const COIN = {
-  size: 24,
-  speed: 190,
-  speedPerLevel: 14,
-  interval: 1.4,
-  intervalJitter: 0.8,
-  points: 10,
+// Arcade flight model. z is forward, x is right, y is up.
+export const FLIGHT = {
+  speedMin: 30,
+  speedMax: 150,
+  throttleRate: 0.55,   // speed units per second at full stick
+  pitchRate: 1.05,      // radians per second at full deflection
+  rollRate: 2.1,
+  yawFromRoll: 0.9,     // bank the wings and the nose swings
+  climbPerSpeed: 0.55,  // how strongly nose-up trades speed for altitude
+  stallSpeed: 38,       // below this the nose drops
+  gravity: 9.0,
+  startSpeed: 85,
+  startAltitude: 120,
+  startHeading: 0,      // degrees, 0 = north = +z
 };
 
-/** Seconds of play per level, and the last level: speeds and spawn rates stop growing there. */
-export const LEVEL = { seconds: 12, max: 12 };
-
-/** How many falling things can exist at once; the pool is allocated once, at boot. */
-export const POOL_SIZE = 64;
-
-export const PALETTE = {
-  backdrop: '#11141b',
-  sky: '#1b1f2a',
-  ground: '#2a3040',
-  player: '#4fc3f7',
-  block: '#e5534b',
-  coin: '#f2c94c',
-  panel: '#252b38',
-  text: '#eef1f5',
-  muted: '#8b93a3',
+// The sortie: fly the rings in order, then line up and land on the runway.
+export const MISSION = {
+  ringCount: 8,
+  ringRadius: 26,
+  ringGap: 380,
+  fuelStart: 100,
+  fuelBurn: 0.35,       // percent per second at full throttle
+  fuelPerRing: 9,       // a ring refunds fuel — the sortie is a decision
+  crashDamage: 100,     // one hard hit ends the sortie
+  scrapeDamage: 22,     // clipping a ring post
+  landingVSpeed: 6,     // max descent rate for a clean touchdown
 };
 
-export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
-
-/** Where the best score is kept between visits (this browser only). */
-export const BEST_KEY = 'block-dodger.best';
+export const COLORS = {
+  skyTop: '#1c3a6e',
+  skyLow: '#f4b876',
+  haze: '#c9d6df',
+  grass1: '#5d7a3a',
+  grass2: '#6f8a45',
+  rock: '#8a7f6d',
+  snow: '#eef2f4',
+  water: '#2f6d8e',
+  runway: '#4c4f55',
+  stripe: '#e8e4d8',
+  aircraft: '#d9502a',
+  aircraftDark: '#7a2812',
+  ring: '#ffcf3f',
+};

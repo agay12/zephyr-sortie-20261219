@@ -3,7 +3,7 @@
 A chase-view flight game for the [make.fun best-flight-game bounty](https://make.fun/bounty/best-flight-game-20261219-1200). Fly a prop sortie over a deterministic dusk terrain: thread 8 rings across the ridge, watch the fuel gauge (rings refund fuel), then line up and land on the home strip. Banked turns trade altitude for speed; below stall the nose drops.
 
 ![rank](https://make.fun/badge/best-flight-game-20261219-1200.svg)
-![rank](https://make.fun/badge/best-flight-game-20261219-1200/PLACEHOLDER_OWNER_REPO/rank.svg)
+![rank](https://make.fun/badge/best-flight-game-20261219-1200/agay12/zephyr-sortie-20261219/rank.svg)
 ![reward](https://make.fun/badge/best-flight-game-20261219-1200/reward.svg)
 
 ## Play
